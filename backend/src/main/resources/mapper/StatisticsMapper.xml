@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.springboot.mapper.StatisticsMapper">
+
+    <!-- 城市金额分析 -->
+    <select id="getCityPriceAnalysis" resultType="java.util.Map">
+        SELECT city as name, sum(price) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY city 
+        ORDER BY city DESC 
+        LIMIT 15
+    </select>
+
+    <!-- 区域金额分析 -->
+    <select id="getRegionPriceAnalysis" resultType="java.util.Map">
+        SELECT region as name, sum(price) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY region 
+        ORDER BY region DESC 
+        LIMIT 15
+    </select>
+
+    <!-- 门店金额排名 -->
+    <select id="getStorePriceRanking" resultType="java.util.Map">
+        SELECT store as name, sum(price) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY store 
+        ORDER BY value DESC 
+        LIMIT 15
+    </select>
+
+    <!-- 每天销量分析 -->
+    <select id="getDailySalesAnalysis" resultType="java.util.Map">
+        SELECT day_week as name, sum(count) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY day_week 
+        ORDER BY day_week
+    </select>
+
+    <!-- 小时销售分析 -->
+    <select id="getHourlySalesAnalysis" resultType="java.util.Map">
+        SELECT hour_day as name, sum(count) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY hour_day 
+        ORDER BY hour_day
+    </select>
+
+    <!-- 渠道销量分析 -->
+    <select id="getCategoryCountAnalysis" resultType="java.util.Map">
+        SELECT category as name, sum(count) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY category 
+        ORDER BY category DESC
+    </select>
+
+    <!-- 订单热度分析 -->
+    <select id="getOrderHotAnalysis" resultType="java.util.Map">
+        SELECT product as name, sum(count) as value 
+        FROM dwd_bwcj_info 
+        <where>
+            <if test="province != null and province != ''">
+                AND province IN 
+                <foreach collection="provinceList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        GROUP BY product 
+        ORDER BY product DESC
+    </select>
+
+</mapper>
