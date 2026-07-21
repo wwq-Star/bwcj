@@ -1,13 +1,23 @@
 {
+<<<<<<< HEAD
   "name": "vue-mall",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "vue-cli-service serve",
+=======
+  "name": "chat-analysis-frontend",
+  "version": "1.0.0",
+  "description": "聊天记录分析系统前端",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316
     "build": "vue-cli-service build",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^1.0.2",
     "axios": "^1.7.9",
@@ -59,9 +69,26 @@
     },
     "rules": {}
   },
+=======
+    "vue": "^2.6.14",
+    "vue-router": "^3.5.4",
+    "axios": "^1.4.0",
+    "element-ui": "^2.15.13",
+    "echarts": "^5.4.3"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "^5.0.8",
+    "@vue/cli-plugin-router": "^5.0.8",
+    "vue-template-compiler": "^2.6.14"
+  },
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316
   "browserslist": [
     "> 1%",
     "last 2 versions",
     "not dead"
   ]
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316

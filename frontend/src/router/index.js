@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
+<<<<<<< HEAD
 import home from '../layout/index.vue';
 
 
@@ -10,10 +11,14 @@ import LRLayout from '@/layout/LRLayout.vue';
 import Register from '@/views/Register.vue';
 import MenuManager from '@/views/MenuManager.vue';
 import ElementUI from "element-ui";
+=======
+import Dashboard from '@/views/Dashboard.vue'
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316
 
 Vue.use(VueRouter)
 
 const routes = [
+<<<<<<< HEAD
 
   {
     path: "/login",
@@ -175,3 +180,19 @@ const originalPush = VueRouter.prototype.push
 }
 
 export default router;
+=======
+  {
+    path: '/',
+    name: 'Dashboard',
+    component: Dashboard
+  }
+]
+
+const router = new VueRouter({
+  mode: 'history',
+  base: process.env.BASE_URL,
+  routes
+})
+
+export default router
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316

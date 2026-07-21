@@ -1,5 +1,6 @@
 target/
 !.mvn/wrapper/maven-wrapper.jar
+<<<<<<< HEAD
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -30,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+=======
+.idea
+*.iml
+*.class
+*.log
+.DS_Store
+
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316

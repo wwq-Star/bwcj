@@ -1,6 +1,10 @@
 <template>
   <div id="app">
+<<<<<<< HEAD
     <router-view></router-view>
+=======
+    <router-view/>
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316
   </div>
 </template>
 
@@ -11,6 +15,7 @@ export default {
 </script>
 
 <style>
+<<<<<<< HEAD
 html, body {
   margin: 0;
   padding: 0;
@@ -46,3 +51,12 @@ html, body {
   background: #909399;
 }
 </style>
+=======
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #2c3e50;
+}
+</style>
+>>>>>>> 821cd85e586cffcb60716a8e7597de5364be7316
